@@ -1,0 +1,246 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #212121;
+    line-height: 1.5;
+    padding: 0;
+    background-color: #fff;
+}
+
+/* Layout chung cho Admin Dashboard theo phong cách Jimmy Choo */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    border-bottom: 1px solid #eee;
+    padding: 30px 0;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-name {
+    font-size: 28px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.accent-text {
+    color: #999;
+}
+
+.header-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.add-new-btn {
+    background: #212121;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+/* Sidebar và Main Layout */
+main {
+    display: flex;
+    gap: 60px;
+}
+
+.sidebar {
+    width: 200px;
+    flex-shrink: 0;
+}
+
+.nav-links {
+    list-style: none;
+}
+
+.nav-links li {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f9f9f9;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s;
+}
+
+.nav-links li:hover, .nav-links li.active {
+    color: #000;
+    font-weight: bold;
+}
+
+.content {
+    flex: 1;
+}
+
+/* Container chính của sản phẩm (Dùng code Jimmy Choo của má nè) */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+    transition: opacity 0.3s;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    opacity: 0.8;
+}
+
+.product-card img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.tag {
+    font-size: 10px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.product-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.product-price {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Modal theo style Jimmy Choo */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255,255,255,0.98);
+    overflow-y: auto;
+}
+
+.modal-content {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 40px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 30px;
+    top: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #999;
+}
+
+.modal-layout {
+    display: flex;
+    gap: 50px;
+}
+
+.modal-image-container {
+    flex: 1.2;
+}
+
+.modal-info {
+    flex: 1;
+    padding-top: 20px;
+}
+
+/* Form inputs theo phong cách tối giản */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-bottom-color: #000;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 18px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 30px;
+    cursor: pointer;
+}
+
+/* Size Grid từ code của má */
+.size-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+.size-btn {
+    border: 1px solid #eee;
+    padding: 12px 0;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    main { flex-direction: column; }
+    .modal-layout { flex-direction: column; }
+    .sidebar { width: 100%; margin-bottom: 30px; }
+}

@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+@layer base {
+  body {
+    @apply antialiased bg-white text-[#212121];
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+/* Jimmy Choo style utilities */
+.jimmy-choo-btn {
+  @apply bg-[#212121] text-white px-8 py-4 text-[11px] font-bold uppercase tracking-[2.5px] transition-all hover:bg-black;
+}
+
+.jimmy-choo-card {
+  @apply bg-white border-b border-gray-100 pb-6 transition-all hover:opacity-80;
+}
+
+.input-field {
+  @apply w-full bg-white border-b border-gray-200 py-3 text-[#212121] focus:border-black outline-none transition-all;
+}

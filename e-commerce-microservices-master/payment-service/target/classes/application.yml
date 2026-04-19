@@ -1,0 +1,25 @@
+server:
+  port: 8820
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/payment_service_db?createDatabaseIfNotExist=true&useSSL=false
+    username: root
+    password: 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+momo:
+  partnerCode: "MOMOBKUN20180529"
+  accessKey: "klm05TvNCyandv42"
+  secretKey: "at67qH6mk8w5Y1nJd31iJM523h4008K3"
+  endpoint: "https://test-payment.momo.vn/v2/gateway/api/create"
+  returnUrl: "http://localhost:3000/return" # Change this as needed
+  notifyUrl: "http://localhost:8820/payment/momo/notify" # Change this as needed

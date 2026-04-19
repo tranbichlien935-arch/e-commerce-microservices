@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELVET | High-End Footwear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px; }
+        .pink { background-color: #fce7f3 !important; color: #db2777 !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-section" onclick="switchView('dashboard')">
+                <h1 class="brand-name">VELVET <span class="accent-text">Admin</span></h1>
+            </div>
+            <div class="header-actions">
+                <button class="add-new-btn" id="openAddModal">Thêm sản phẩm</button>
+                <div class="user-profile">
+                    <span id="nameHeader">Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <aside class="sidebar">
+                <ul class="nav-links">
+                    <li onclick="switchView('dashboard')" data-view="dashboard">Bảng điều khiển</li>
+                    <li onclick="switchView('products')" data-view="products">Sản phẩm</li>
+                    <li onclick="switchView('users')" data-view="users">Khách hàng</li>
+                    <li onclick="switchView('orders')" data-view="orders">Đơn hàng</li>
+                </ul>
+                <div class="sidebar-footer">
+                    <div class="stats-card">
+                        <p>Tổng mặt hàng</p>
+                        <h3 id="inventoryCount">0</h3>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="content">
+                <h2 id="pageTitle" style="margin-bottom: 30px; font-family: 'Playfair Display';">Bảng điều khiển</h2>
+                
+                <div id="dashboardView" class="view-container">
+                    <div class="admin-stats-grid">
+                        <div class="stat-card pink">
+                            <p>Doanh thu ước tính</p>
+                            <h3 id="statRevenue">$0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="productsView" class="view-container">
+                    <div class="product-grid" id="productGrid"></div>
+                </div>
+
+                <div id="usersView" class="view-container"></div>
+                <div id="ordersView" class="view-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Thêm -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('addModal')">&times;</span>
+            <h2 style="font-family: 'Playfair Display'; margin-bottom: 20px;">Thêm Sản phẩm Mới</h2>
+            <form onsubmit="handleAddProduct(event)">
+                <div class="form-group"><label>Tên</label><input type="text" id="newName" style="color: #2d1810; background: #fff;" required></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Danh mục</label><input type="text" id="newCategory" style="color: #2d1810; background: #fff;" required></div>
+                    <div class="form-group"><label>Giá</label><input type="number" id="newPrice" style="color: #2d1810; background: #fff;" required></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Số lượng</label><input type="number" id="newAvailability" style="color: #2d1810; background: #fff;" required></div>
+                    <div class="form-group"><label>Ảnh</label><input type="file" id="newImageFile"></div>
+                </div>
+                <div class="form-group"><label>Mô tả</label><textarea id="newDescription" style="color: #2d1810; background: #fff;"></textarea></div>
+                <button type="submit" class="add-to-cart-btn">Lưu Sản phẩm</button>
+                <div id="addStatus" style="margin-top:10px; text-align:center;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Chỉnh Sửa (Quan trọng) -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('productModal')">&times;</span>
+            <h2 style="font-family: 'Playfair Display'; margin-bottom: 20px;">Chỉnh sửa Sản phẩm</h2>
+            <form onsubmit="handleUpdateProduct(event)">
+                <input type="hidden" id="editId">
+                <div class="modal-layout">
+                    <div class="modal-image-container">
+                        <img id="modalImage" src="" style="width: 100%; border-radius: 12px;">
+                    </div>
+                    <div class="modal-info">
+                        <div class="form-group"><label>Tên sản phẩm</label><input type="text" id="editName" class="edit-input" style="color: #2d1810; background: #fff;"></div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Giá</label><input type="number" id="editPrice" class="edit-input" style="color: #2d1810; background: #fff;"></div>
+                            <div class="form-group"><label>Kho</label><input type="number" id="editAvailability" class="edit-input" style="color: #2d1810; background: #fff;"></div>
+                        </div>
+                        <div class="form-group"><label>Danh mục</label><input type="text" id="editCategory" class="edit-input" style="color: #2d1810; background: #fff;"></div>
+                        <div class="form-group"><label>Mô tả</label><textarea id="editDescription" class="edit-input" style="color: #2d1810; background: #fff;"></textarea></div>
+                        <button type="submit" class="add-to-cart-btn">Cập nhật thay đổi</button>
+                        <div id="editStatus" style="margin-top:10px; text-align:center;"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
